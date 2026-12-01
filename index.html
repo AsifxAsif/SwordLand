@@ -1650,7 +1650,7 @@
 						<p class="text-xs text-slate-500">Click any row to open the full dossier</p>
 					</div>
 					<div class="flex-1"></div>
-					<div class="flex flex-wrap gap-2" id="overallcats"></div><button id="excludeTransfers" class="chip-toggle exclude-toggle" title="Hide players recently transferred into DEW"><span class="dot"></span> Except new transfers</button>
+					<div class="flex flex-wrap gap-2" id="overallcats"></div><button id="excludeTransfers" class="chip-toggle exclude-toggle" title="Hide players recently transferred"><span class="dot"></span> Except new transfers</button>
 					<div class="relative"><input id="q" type="search" placeholder="Search name…" class="pl-10 pr-4 py-2 rounded-xl border border-slate-200 bg-white text-sm w-full sm:w-64 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"> <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i></div><button id="csv" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-indigo-700 text-white text-sm font-medium hover:shadow-lg hover:shadow-indigo-500/30 transition"><i class="fas fa-download"></i> Export CSV</button>
 				</div>
 				<div class="member-table-scroll overflow-x-auto overflow-y-auto max-h-[calc(100vh-340px)]" role="region" aria-label="Alliance members table">
@@ -1753,7 +1753,7 @@
 			let RK = {},
 				OV = {},
 				OP = {};
-			const TRANSFER_NAMES = ["Veruke20", "_Kate_", "B16_BOSS", "Ahmed _zen", "runawayy", "lululala"];
+			const TRANSFER_NAMES = ["ICPoorly", "lofye one", "ICPoorly 2", "HartaSL", "JOKER", "NIGHTxPANDA", "The Moon Lord", "Beniz", "أنور", "°Ri°", "Rad", "Dmac 01", "Monster199", "Freckles"];
 
 			function normName(str) {
 				return String(str || "").normalize("NFKC").replace(/[\u200B-\u200D\uFEFF]/g, "").replace(/\s+/g, " ").trim().toLowerCase()
@@ -1774,7 +1774,7 @@
 			}
 
 			function transferBadgeHTML() {
-				return '<span class="transfer-badge" title="Recently transferred into DEW"><span class="tb-dot"></span>New Transfer</span>'
+				return '<span class="transfer-badge" title="Recently transferred"><span class="tb-dot"></span>New Transfer</span>'
 			}
 			const GOV_BLOCKS = [
 				[3, "Rare", 0],
@@ -2205,7 +2205,7 @@
 				const oldest = P.filter(p => p.ageDays != null).sort((a, b) => b.ageDays - a.ageDays)[0];
 				const transferCount = P.filter(p => p.isTransfer).length;
 				const card = (label, value, sub, icon, color) => '<div class="bg-white rounded-2xl shadow-sm p-5 hover:shadow-md transition"><div class="flex items-start justify-between gap-2"><div class="min-w-0"><div class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">' + label + '</div><div class="text-2xl font-bold mt-1 tabular-nums">' + value + '</div><div class="text-[11.5px] text-slate-500 mt-1 truncate">' + sub + '</div></div><div class="w-14 h-14 rounded-2xl flex items-center justify-center flex-none ' + color + '"><i class="fas ' + icon + ' text-xl"></i></div></div></div>';
-				$("#statGrid").innerHTML = card("Members", total, "avg combat <b>" + fmtM(Math.round(avg(combats))) + "</b>", "fa-users", "bg-blue-100 text-blue-600") + card("Top combat", top ? fmtM(top.combatPower) : "-", top ? esc(top.nickname) : "-", "fa-crown", "bg-yellow-100 text-yellow-600") + card("New transfers", transferCount, transferCount ? "<b>" + transferCount + "</b> recently joined DEW" : "none matched", "fa-arrow-right-to-bracket", "bg-amber-100 text-amber-600") + card("Avg furnace level", furnaces.length ? avg(furnaces).toFixed(1) : "-", "max <b>" + (furnaces.length ? Math.max.apply(null, furnaces) : "-") + "</b>", "fa-fire", "bg-rose-100 text-rose-600") + card("Total champ kills", fmtM(champKills.reduce((a, b) => a + b, 0)), champKills.length + " players with data", "fa-skull", "bg-purple-100 text-purple-600") + card("Data freshness", oldest && oldest.ageDays ? oldest.ageDays + "d" : "fresh", oldest && oldest.ageDays ? esc(oldest.nickname) + " is oldest" : "all data &lt; 7d", "fa-clock", "bg-sky-100 text-sky-600")
+				$("#statGrid").innerHTML = card("Members", total, "avg combat <b>" + fmtM(Math.round(avg(combats))) + "</b>", "fa-users", "bg-blue-100 text-blue-600") + card("Top combat", top ? fmtM(top.combatPower) : "-", top ? esc(top.nickname) : "-", "fa-crown", "bg-yellow-100 text-yellow-600") + card("New transfers", transferCount, transferCount ? "<b>" + transferCount + "</b> recently joined" : "none matched", "fa-arrow-right-to-bracket", "bg-amber-100 text-amber-600") + card("Avg furnace level", furnaces.length ? avg(furnaces).toFixed(1) : "-", "max <b>" + (furnaces.length ? Math.max.apply(null, furnaces) : "-") + "</b>", "fa-fire", "bg-rose-100 text-rose-600") + card("Total champ kills", fmtM(champKills.reduce((a, b) => a + b, 0)), champKills.length + " players with data", "fa-skull", "bg-purple-100 text-purple-600") + card("Data freshness", oldest && oldest.ageDays ? oldest.ageDays + "d" : "fresh", oldest && oldest.ageDays ? esc(oldest.nickname) + " is oldest" : "all data &lt; 7d", "fa-clock", "bg-sky-100 text-sky-600")
 			}
 
 			function renderCatToggles() {
@@ -2236,7 +2236,7 @@
 				return sec("Overview", kvBlock([
 					["Nickname", p.nickname],
 					["Player ID", p.fid || p.spec && p.spec["Player ID"]],
-					["New transfer", p.isTransfer ? "Yes — recently joined DEW" : null],
+					["New transfer", p.isTransfer ? "Yes — recently joined" : null],
 					["Combat power", fmtM(p.combatPower)],
 					["Total power", p.power != null ? fmtM(p.power) : null],
 					["Hero power", fmtM(p.heroPower)],
